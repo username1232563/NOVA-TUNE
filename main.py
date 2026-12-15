@@ -10,6 +10,7 @@ from datetime import datetime
 import psutil
 from PySide6.QtCore import Qt, QTimer
 from PySide6.QtGui import QColor, QPainter, QLinearGradient, QBrush, QPen, QFont
+from drag_edit import DragEditWidget
 from PySide6.QtWidgets import (
     QApplication, QMainWindow, QWidget, QFrame, QLabel, QPushButton,
     QVBoxLayout, QHBoxLayout, QGridLayout, QStackedWidget, QListWidget,
@@ -128,7 +129,7 @@ class NovaWindow(QMainWindow):
 
         self.stack = QStackedWidget()
         self.nav_buttons = []
-        nav_items = [("⌂", "Overview"), ("✦", "Optimizer"), ("◈", "Cleanup"), ("▤", "Startup"), ("ⓘ", "About")]
+        nav_items = [("⌂", "Overview"), ("✦", "Optimizer"), ("◈", "Cleanup"), ("▤", "Startup"), ("⌁", "Drag Edit"), ("ⓘ", "About")]
         for index, (symbol, name) in enumerate(nav_items):
             btn = QPushButton(f"  {symbol}     {name}")
             btn.setObjectName("navButton")
@@ -172,6 +173,7 @@ class NovaWindow(QMainWindow):
             self.make_optimizer(),
             self.make_cleanup(),
             self.make_startup(),
+            self.make_drag_edit(),
             self.make_about(),
         ]
         for page in self.pages:
@@ -310,6 +312,10 @@ class NovaWindow(QMainWindow):
         self.load_startup()
         return page
 
+    def make_drag_edit(self):
+        self.drag_edit = DragEditWidget()
+        return self.drag_edit
+
     def make_about(self):
         page = QWidget()
         layout = QVBoxLayout(page)
@@ -331,7 +337,7 @@ class NovaWindow(QMainWindow):
 
     def navigate(self, index):
         self.stack.setCurrentIndex(index)
-        self.page_title.setText(["Overview", "Optimizer", "Cleanup", "Startup", "About"][index])
+        self.page_title.setText(["Overview", "Optimizer", "Cleanup", "Startup", "Drag Edit", "About"][index])
         for i, button in enumerate(self.nav_buttons):
             button.setChecked(i == index)
         if index == 3:
@@ -356,6 +362,11 @@ class NovaWindow(QMainWindow):
             self.clock.setText(datetime.now().strftime("%A  •  %H:%M:%S"))
         except Exception as exc:
             self.system_info.setText(f"Could not read all system information: {exc}")
+
+    def closeEvent(self, event):
+        if hasattr(self, "drag_edit"):
+            self.drag_edit.shutdown()
+        event.accept()
 
     def temp_path(self):
         return Path(os.environ.get("TEMP", str(Path.home() / "AppData/Local/Temp"))).resolve()
