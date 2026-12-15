@@ -35,7 +35,7 @@ py main.py
 
 ## Download the EXE
 
-The GitHub Actions workflow builds `NOVA-TUNE.exe` on Windows and attaches it to a GitHub Release whenever a version tag such as `v1.0.0` is pushed.
+Download **NOVA-TUNE-Setup.exe** from GitHub Releases and run it. The installer places NOVA TUNE in `C:\\Program Files\\NOVA TUNE`, adds a Start-menu shortcut, and can optionally add a desktop shortcut. Python is not required on the computer running the installed app. A portable `NOVA-TUNE.exe` is also included for users who prefer not to install.
 
 ## Build locally
 
