@@ -151,7 +151,7 @@ class NovaWindow(QMainWindow):
         sv.addWidget(self.admin_label)
         sv.addWidget(self.version_label)
         side.addWidget(status)
-        outer.addWidget(side)
+        outer.addWidget(sidebar)
 
         content = QWidget()
         content_layout = QVBoxLayout(content)
