@@ -19,7 +19,7 @@ from PySide6.QtWidgets import (
 
 
 APP_NAME = "NOVA TUNE"
-ACCENT = "#8B7CFF"
+ACCENT = "#35BDEB"
 
 
 def is_admin():
@@ -45,8 +45,8 @@ class GlowMark(QWidget):
         p = QPainter(self)
         p.setRenderHint(QPainter.RenderHint.Antialiasing)
         grad = QLinearGradient(2, 2, 40, 40)
-        grad.setColorAt(0, QColor("#A99DFF"))
-        grad.setColorAt(1, QColor("#6355D9"))
+        grad.setColorAt(0, QColor("#67D8F5"))
+        grad.setColorAt(1, QColor("#167FAE"))
         p.setBrush(QBrush(grad))
         p.setPen(Qt.PenStyle.NoPen)
         p.drawRoundedRect(2, 2, 38, 38, 13, 13)
@@ -88,16 +88,33 @@ class StatCard(QFrame):
 class NovaWindow(QMainWindow):
     def __init__(self):
         super().__init__()
-        self.setWindowTitle("NOVA TUNE")
+        self.setWindowTitle("●  NOVA TUNE  /  PC CONTROL CENTER")
         self.setMinimumSize(1040, 700)
         self.resize(1180, 780)
         self.setStyleSheet(STYLE)
         self.stats = {}
+        self._apply_dark_titlebar()
         self._build_ui()
         self.refresh()
         self.timer = QTimer(self)
         self.timer.timeout.connect(self.refresh)
         self.timer.start(1800)
+
+    def _apply_dark_titlebar(self):
+        """Ask Windows 10/11 to render the native title bar in dark mode."""
+        if sys.platform != "win32":
+            return
+        try:
+            hwnd = int(self.winId())
+            value = ctypes.c_int(1)
+            for attribute in (20, 19):  # DWMWA_USE_IMMERSIVE_DARK_MODE
+                result = ctypes.windll.dwmapi.DwmSetWindowAttribute(
+                    hwnd, attribute, ctypes.byref(value), ctypes.sizeof(value)
+                )
+                if result == 0:
+                    break
+        except Exception:
+            pass
 
     def _build_ui(self):
         root = QWidget()
@@ -442,36 +459,36 @@ class NovaWindow(QMainWindow):
             self.startup_list.addItem("Startup registry details are available on Windows.")
 
 STYLE = """
-QMainWindow, QWidget { background:#0D0F18; color:#F2F1FA; font-family:'Segoe UI'; font-size:13px; }
-#sidebar { background:#10121D; border-right:1px solid #222536; }
+QMainWindow, QWidget { background:#101A2B; color:#F2F1FA; font-family:'Segoe UI'; font-size:13px; }
+#sidebar { background:#111D30; border-right:1px solid #2B3C52; }
 #brand { font-size:17px; font-weight:800; letter-spacing:1px; }
-#brandSub, #eyebrow { color:#777B91; font-size:9px; font-weight:700; letter-spacing:1.4px; }
+#brandSub, #eyebrow { color:#8AA2BA; font-size:9px; font-weight:700; letter-spacing:1.4px; }
 #navButton { text-align:left; color:#9296AA; background:transparent; border:0; border-radius:9px; padding:13px 10px; font-size:13px; }
-#navButton:hover { background:#1A1D2B; color:#FFFFFF; }
-#navButton:checked { background:#24213C; color:#B8AEFF; font-weight:700; }
-#statusPanel { background:#171A27; border:1px solid #292D40; border-radius:12px; }
-#statusText { color:#B9B2FF; font-size:11px; font-weight:700; }
+#navButton:hover { background:#20344C; color:#FFFFFF; }
+#navButton:checked { background:#1D4058; color:#5DD4F4; font-weight:700; }
+#statusPanel { background:#1A2A40; border:1px solid #30445C; border-radius:12px; }
+#statusText { color:#5DD4F4; font-size:11px; font-weight:700; }
 #pageTitle { font-size:25px; font-weight:750; }
 #muted { color:#85899E; font-size:11px; }
-#hero { border:1px solid #39345E; border-radius:16px; background:qlineargradient(x1:0,y1:0,x2:1,y2:1,stop:0 #252044,stop:0.55 #191B2D,stop:1 #171A27); }
+#hero { border:1px solid #2C5870; border-radius:16px; background:qlineargradient(x1:0,y1:0,x2:1,y2:1,stop:0 #1D4058,stop:0.55 #1A2A40,stop:1 #171A27); }
 #heroTag { color:#B6ADFF; font-size:10px; font-weight:800; letter-spacing:2px; }
 #heroTitle { font-size:29px; font-weight:800; }
-#heroDesc { color:#A5A7BA; font-size:12px; }
-#statCard, #panel { background:#151824; border:1px solid #262A3A; border-radius:13px; }
+#heroDesc { color:#A7B9CC; font-size:12px; }
+#statCard, #panel { background:#19283D; border:1px solid #2D4057; border-radius:13px; }
 #statValue { font-size:27px; font-weight:750; }
 #sectionTitle { font-size:16px; font-weight:700; }
 #bodyText { color:#D0D1DE; font-size:12px; line-height:1.5; }
-#checkRow { background:#1A1D2B; border:1px solid #292D40; border-radius:9px; }
+#checkRow { background:#1A1D2B; border:1px solid #30445C; border-radius:9px; }
 #rowTitle { font-size:12px; font-weight:700; }
 QListWidget { background:#10131E; border:1px solid #292D40; border-radius:9px; padding:8px; color:#D8D8E5; }
 QListWidget::item { padding:9px; border-bottom:1px solid #242839; }
 QPushButton { border-radius:9px; padding:11px 16px; font-weight:700; }
-#primaryButton { background:#7566E8; color:white; border:1px solid #8B7CFF; }
-#primaryButton:hover { background:#887BFA; }
-#secondaryButton { background:#222538; color:#D9D6FF; border:1px solid #393D56; }
-#secondaryButton:hover { background:#2C3048; }
+#primaryButton { background:#168DBA; color:white; border:1px solid #35BDEB; }
+#primaryButton:hover { background:#28A9D6; }
+#secondaryButton { background:#21364E; color:#D9D6FF; border:1px solid #36516C; }
+#secondaryButton:hover { background:#2B4863; }
 QMessageBox { background:#151824; }
-QProgressBar { background:#25293A; border:0; border-radius:4px; height:7px; }
+QProgressBar { background:#293F56; border:0; border-radius:4px; height:7px; }
 QProgressBar::chunk { background:#8B7CFF; border-radius:4px; }
 """
 
