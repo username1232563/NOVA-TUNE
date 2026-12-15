@@ -9,7 +9,14 @@ A modern Windows PC control center for live hardware monitoring and cautious mai
 - Safe checklist of practical optimization steps
 - Temporary-file scan and cleanup for the current user's TEMP folder
 - Read-only overview of common Windows startup registry entries
+- Integrated F1BER Drag Edit macro with configurable trigger, mouse button, scroll, delay and cooldown
 - Dark interface with custom NOVA branding
+
+## F1BER Drag Edit
+
+Open the **Drag Edit** page, save your settings, then press **ARM**. Hold the configured keyboard key or Mouse 4/Mouse 5 side button to hold the selected mouse button; release the trigger to release it. Press **ESC** or **DISARM** for an emergency release. Settings are saved locally in the Windows app-data folder.
+
+Global keyboard and mouse monitoring may require Windows security approval. Use the macro only where permitted by the game or application rules, and test it first in a harmless app.
 
 ## Safety
 
